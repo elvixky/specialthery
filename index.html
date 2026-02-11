@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>For Dudu — A Little Lucky Secret</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <noscript>
+      <div class="noscript-message">
+        <h1>For Dudu — a small lucky treasure</h1>
+        <p>
+          This page is best experienced with JavaScript enabled, but here’s a simple
+          version of your memories and a love note.
+        </p>
+        <div class="noscript-gallery">
+          <figure>
+            <img src="imges/photo_2026-02-11_17-52-31.jpg" alt="A picnic memory" loading="lazy" />
+            <figcaption>Our picnic, Jan 2025</figcaption>
+          </figure>
+          <figure>
+            <img src="imges/photo_2026-02-11_17-52-35.jpg" alt="Another picnic memory" loading="lazy" />
+            <figcaption>Another sunny day together</figcaption>
+          </figure>
+        </div>
+        <p class="noscript-note">
+          For my Dudu — the one who makes every day sunny.
+        </p>
+      </div>
+    </noscript>
+
+    <!-- Optional password gate -->
+    <div id="password-modal" class="password-modal" aria-hidden="true">
+      <div class="password-dialog" role="dialog" aria-modal="true" aria-labelledby="password-title">
+        <h2 id="password-title">Are you the Piu?</h2>
+        <p>
+          I’m not gonna ask you for Valentine, because you’ve been my Valentine every day
+          for the last five years. So just log in, my Piu.
+        </p>
+        <label class="password-label">
+          <span>Our little secret date (DD/MM/YYYY)</span>
+          <input
+            id="password-input"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            placeholder="DD/MM/YYYY"
+          />
+        </label>
+        <button id="password-submit" class="btn primary">Let me in</button>
+        <p class="password-error" role="alert" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <!-- Custom cursor / tap ripple root -->
+    <div id="cursor-layer" aria-hidden="true"></div>
+
+    <!-- Confetti canvas -->
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+    <header class="site-header">
+      <div class="site-title" aria-label="For Piu">
+        <span class="site-title-main">For Piu</span>
+        <span class="site-title-sub">a small lucky treasure</span>
+      </div>
+      <div class="site-actions">
+        <button id="cursor-toggle" class="icon-button" aria-pressed="true">
+          ✨ <span class="icon-button-label">Sparkles on</span>
+        </button>
+        <button id="share-button" class="icon-button">
+          💌 <span class="icon-button-label">Copy secret link</span>
+        </button>
+        <div class="audio-controls" aria-label="Background music controls">
+          <button id="audio-toggle" class="icon-button" aria-pressed="false">
+            🔈 <span class="icon-button-label">Tap to play</span>
+          </button>
+          <button id="fx-toggle" class="icon-button" aria-pressed="true">
+            🔔 <span class="icon-button-label">FX on</span>
+          </button>
+          <input
+            id="audio-volume"
+            type="range"
+            min="0"
+            max="1"
+            step="0.05"
+            value="0.7"
+            aria-label="Music volume"
+          />
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Landing / hero -->
+      <section id="landing" class="section section-landing" aria-labelledby="landing-title">
+        <div class="landing-inner">
+          <div class="landing-hero">
+            <div class="landing-photo-frame">
+              <img
+                id="hero-photo"
+                src="imges/photo_2026-02-11_17-52-31.jpg"
+                alt="A soft memory of us on a picnic"
+                loading="lazy"
+              />
+            </div>
+          </div>
+          <div class="landing-content">
+            <h1 id="landing-title" class="landing-heading">Hey Dudu 💖</h1>
+            <p class="landing-subtitle">
+              For my Komu(Piu) — the one who makes every day feel a little softer, a little luckier.
+            </p>
+            <p class="microcopy">
+              I’m not gonna ask you for Valentine, because you’ve been my Valentine every single
+              day since <strong>30/06/2005</strong>.
+            </p>
+            <button id="start-button" class="btn primary">
+              Start the little surprise
+            </button>
+            <p class="microcopy">Take a breath, then tap when you’re ready.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scratch / peel reveal -->
+      <section
+        id="scratch-section"
+        class="section section-scratch"
+        aria-labelledby="scratch-title"
+      >
+        <div class="section-header">
+          <h2 id="scratch-title">First tiny surprise</h2>
+          <p>Scratch or swipe to uncover what VickY(bubu) hid for you.</p>
+        </div>
+        <div class="scratch-wrapper">
+          <div class="scratch-target" aria-live="polite">
+            <div class="scratch-content">
+              <p class="scratch-message">
+                Dudu + Bubu = one very, very lucky universe ✨
+              </p>
+              <figure class="scratch-photo">
+                <img
+                  src="imges/photo_2026-02-11_17-52-35.jpg"
+                  alt="A picnic snapshot of Dudu and Bubu"
+                  loading="lazy"
+                />
+                <figcaption>Our picnic, Jan 2025</figcaption>
+              </figure>
+            </div>
+            <canvas id="scratch-canvas"></canvas>
+            <div class="scratch-instructions">
+              <span>Scratch here →</span>
+            </div>
+          </div>
+          <button id="scratch-reveal-button" class="btn subtle">
+            I’m on keyboard — just reveal it
+          </button>
+        </div>
+      </section>
+
+      <!-- Memories gallery and timeline -->
+      <section id="memories-section" class="section" aria-labelledby="memories-title">
+        <div class="section-header">
+          <h2 id="memories-title">Little pieces of our story</h2>
+          <p>
+            Swipe through our tiny polaroids and the timeline of days that made Bubu’s heart
+            go <span aria-hidden="true">💞</span>.
+          </p>
+        </div>
+
+        <div class="gallery-grid" aria-label="Photo memories">
+          <!-- Photos will be hydrated from config in script.js -->
+        </div>
+
+        <div
+          class="timeline"
+          aria-label="Memory timeline"
+          aria-describedby="timeline-help"
+        >
+          <p id="timeline-help" class="microcopy">
+            Swipe left or right to wander through time.
+          </p>
+          <div class="timeline-track">
+            <!-- Timeline cards populated by script.js -->
+          </div>
+        </div>
+
+        <div class="section-footer">
+          <button id="to-final-button" class="btn primary">
+            I’m ready for my final surprise
+          </button>
+        </div>
+      </section>
+
+      <!-- Final message -->
+      <section
+        id="final-section"
+        class="section section-final"
+        aria-labelledby="final-title"
+        hidden
+      >
+        <div class="final-overlay"></div>
+        <div class="final-content">
+          <h2 id="final-title" class="final-heading">To my Dudu, from your Bubu</h2>
+          <div id="final-message-lines" class="final-message" aria-live="polite"></div>
+          <div class="final-actions">
+            <button id="coupon-button" class="btn primary big">
+              Download your date coupon
+            </button>
+            <button id="replay-confetti" class="btn subtle">
+              Replay the magic ✨
+            </button>
+          </div>
+          <p class="microcopy">
+            P.S. This coupon never expires. Neither does the way I look at you.
+          </p>
+        </div>
+      </section>
+
+      <!-- Lightbox for full-screen photos -->
+      <div
+        id="lightbox"
+        class="lightbox"
+        aria-hidden="true"
+        role="dialog"
+        aria-modal="true"
+      >
+        <button id="lightbox-close" class="lightbox-close" aria-label="Close photo">
+          ×
+        </button>
+        <button id="lightbox-prev" class="lightbox-nav prev" aria-label="Previous photo">
+          ‹
+        </button>
+        <button id="lightbox-next" class="lightbox-nav next" aria-label="Next photo">
+          ›
+        </button>
+        <figure class="lightbox-figure">
+          <img id="lightbox-image" alt="" />
+          <figcaption id="lightbox-caption"></figcaption>
+        </figure>
+      </div>
+
+      <!-- Setup form (only visible with ?setup=1) -->
+      <section
+        id="config-section"
+        class="section section-config"
+        aria-labelledby="config-title"
+        hidden
+      >
+        <h2 id="config-title">Setup for Bubu (private)</h2>
+        <p class="microcopy">
+          This panel is only for you. Open the page with
+          <code>?setup=1</code> in the URL to see it, then paste your real words and links.
+        </p>
+        <form id="config-form">
+          <div class="config-grid">
+            <label>
+              Your nickname (you)
+              <input name="youName" type="text" />
+            </label>
+            <label>
+              Her nickname
+              <input name="herName" type="text" />
+            </label>
+          </div>
+          <label>
+            Love note (2–4 short lines, separated by line breaks)
+            <textarea name="loveNote" rows="4"></textarea>
+          </label>
+          <label>
+            Song URL (YouTube / MP3 / streaming link)
+            <input name="songUrl" type="url" />
+          </label>
+          <label>
+            Photo config (JSON array – see README for shape)
+            <textarea name="photosJson" rows="4"></textarea>
+          </label>
+          <label>
+            Memory timeline (JSON array – see README for shape)
+            <textarea name="memoriesJson" rows="4"></textarea>
+          </label>
+          <label class="config-checkbox">
+            <input name="requirePassword" type="checkbox" />
+            Require password before entering
+          </label>
+          <label>
+            Password (if enabled)
+            <input name="password" type="text" autocomplete="off" />
+          </label>
+          <button type="button" id="config-apply" class="btn primary">
+            Preview with this config (not saved permanently)
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <audio id="bg-audio" preload="auto"></audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
+
